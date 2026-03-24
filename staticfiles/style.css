@@ -1,0 +1,660 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0b1220;
+    --bg-secondary: #16233b;
+    --surface: rgba(255, 255, 255, 0.98);
+    --surface-soft: #f8fafc;
+    --border: #d9e2ef;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent: #1d4ed8;
+    --accent-dark: #1e3a8a;
+    --success: #0f766e;
+    --danger: #b91c1c;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.45;
+    color: var(--text-primary);
+}
+
+body.bank-background {
+    position: relative;
+    background:
+    linear-gradient(180deg, rgba(11, 18, 32, 0.8), rgba(11, 18, 32, 0.92)),
+    url("images/banking-hero.svg"),
+    radial-gradient(circle at 85% 10%, rgba(59, 130, 246, 0.22), transparent 36%),
+    radial-gradient(circle at 10% 90%, rgba(30, 64, 175, 0.24), transparent 34%),
+        linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.page {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px 28px;
+}
+
+.dashboard-page {
+    max-width: 1080px;
+}
+
+.auth-page {
+    max-width: 1080px;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(8px);
+    background: rgba(5, 12, 24, 0.46);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+}
+
+.topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+}
+
+.brand-name {
+    margin: 0;
+    color: #e2e8f0;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.brand-sub {
+    margin: 2px 0 0;
+    color: #bfdbfe;
+    font-size: 12px;
+}
+
+.security-chip {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #dbeafe;
+    background: rgba(30, 58, 138, 0.38);
+    border: 1px solid rgba(147, 197, 253, 0.35);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 24px 54px rgba(2, 6, 23, 0.28);
+}
+
+#authCard,
+#signupCard {
+    background: rgba(255, 255, 255, 0.99);
+    box-shadow: 0 22px 38px rgba(2, 6, 23, 0.32);
+}
+
+.card-lite {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 30px;
+    border-radius: 22px;
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    background: rgba(10, 18, 34, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.card-lite::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(160deg, rgba(30, 58, 138, 0.34), rgba(11, 18, 32, 0.2)),
+        url("images/bank-watermark.svg") right -40px bottom -35px / 260px no-repeat;
+    opacity: 0.95;
+}
+
+.auth-intro p {
+    margin: 0;
+}
+
+.card-lite h1,
+.card-lite p,
+.card-lite li {
+    color: #e2e8f0;
+}
+
+.auth-intro h1 {
+    color: #ffffff;
+    text-shadow: 0 4px 20px rgba(2, 6, 23, 0.82);
+}
+
+.auth-intro .badge {
+    color: #dbeafe;
+    background: rgba(30, 64, 175, 0.45);
+    border: 1px solid rgba(147, 197, 253, 0.55);
+}
+
+.card-lite ul {
+    margin: 18px 0 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 8px;
+}
+
+.auth-intro p,
+.auth-intro li,
+.auth-intro span {
+    color: #eaf2ff;
+}
+
+.intro-metrics {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.intro-metrics div {
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 10px;
+    padding: 10px;
+    background: rgba(15, 23, 42, 0.32);
+}
+
+.intro-metrics strong {
+    display: block;
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1.1;
+    margin-bottom: 2px;
+}
+
+.intro-metrics span {
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.auth-shell {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 22px;
+    align-items: stretch;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 24px;
+    padding: 18px;
+    background: rgba(15, 23, 42, 0.2);
+    backdrop-filter: blur(4px);
+}
+
+.auth-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(110deg, rgba(11, 18, 32, 0.1) 0%, rgba(11, 18, 32, 0.74) 62%),
+        url("images/banking-hero.svg") center / cover no-repeat;
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+.auth-shell > * {
+    position: relative;
+    z-index: 1;
+}
+
+h1,
+h2 {
+    margin: 0 0 10px;
+}
+
+h1 {
+    letter-spacing: 0.2px;
+    color: var(--text-primary);
+    font-size: 34px;
+    line-height: 1.15;
+}
+
+h2 {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.badge {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent);
+    background: #dbeafe;
+}
+
+.subtitle {
+    margin: 0 0 22px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    max-width: 62ch;
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+.auth-panel {
+    margin-top: 6px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+button {
+    margin-top: 6px;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #1e3a8a, #1d4ed8);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(30, 58, 138, 0.24);
+}
+
+.secondary-btn {
+    background: linear-gradient(90deg, #334155, #1f2937);
+    min-width: 120px;
+}
+
+.secondary-btn:hover {
+    background: linear-gradient(90deg, #1e293b, #111827);
+}
+
+.message {
+    min-height: 18px;
+    margin: 0 0 8px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--danger);
+    background: #fee2e2;
+}
+
+.message.success {
+    color: var(--success);
+    background: #d1fae5;
+}
+
+.switch-link {
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.switch-link a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.switch-link a:hover {
+    text-decoration: underline;
+}
+
+.dashboard-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(248, 250, 252, 0.99));
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 26px 54px rgba(2, 6, 23, 0.32);
+}
+
+.dashboard-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("images/bank-watermark.svg") right -45px top -35px / 220px no-repeat;
+    opacity: 0.22;
+    pointer-events: none;
+}
+
+.dashboard-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.trust-strip {
+    margin: 0 0 20px;
+    padding: 10px 12px;
+    border: 1px solid #dbe4f0;
+    border-radius: 12px;
+    background: #f8fbff;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+.trust-strip span {
+    font-size: 12px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.summary-item {
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+}
+
+.summary-label {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.summary-value {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.2px;
+}
+
+.summary-meta {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.summary-meta.positive {
+    color: #047857;
+    font-weight: 600;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 16px;
+}
+
+.transactions {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background: #ffffff;
+}
+
+.transactions h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.transactions ul {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+}
+
+.transactions li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    transition: background-color 0.15s ease;
+}
+
+.transactions li:hover {
+    background-color: #f8fafc;
+}
+
+.transactions li:last-child {
+    border-bottom: none;
+}
+
+.transactions strong {
+    color: var(--text-primary);
+}
+
+.txn-title {
+    display: block;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.txn-date {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.credit {
+    color: #047857;
+}
+
+.debit {
+    color: #b91c1c;
+}
+
+.quick-actions {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background: #ffffff;
+}
+
+.quick-actions h3 {
+    margin: 0 0 12px;
+}
+
+.action-grid {
+    display: grid;
+    gap: 10px;
+}
+
+.action-btn {
+    margin: 0;
+    text-align: left;
+    padding: 11px 13px;
+    border: 1px solid #dbe4f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.action-btn:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    box-shadow: none;
+}
+
+.transfer-panel {
+    display: grid;
+    gap: 10px;
+}
+
+.action-submit {
+    margin-top: 8px;
+    text-align: center;
+    color: #ffffff;
+    border: none;
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+}
+
+.action-submit:hover {
+    background: linear-gradient(90deg, #1e3a8a, #1d4ed8);
+}
+
+.footer-note {
+    margin-top: 16px;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 12px;
+}
+
+.footer-note p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.site-footer {
+    margin: 14px auto 0;
+    padding: 0 16px 18px;
+    max-width: 1120px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.site-footer p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+@media (max-width: 760px) {
+    .topbar-inner {
+        padding: 12px 16px;
+    }
+
+    .security-chip {
+        display: none;
+    }
+
+    .page {
+        padding: 16px;
+    }
+
+    .card,
+    .card-lite,
+    .dashboard-card {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .card-lite {
+        order: 2;
+    }
+
+    .dashboard-page {
+        max-width: 100%;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .site-footer {
+        padding-bottom: 16px;
+    }
+}

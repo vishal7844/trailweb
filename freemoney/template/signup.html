@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>TrailWeb Bank - Open Account</title>
+	<link rel="stylesheet" href="{% static 'style.css' %}?v=20260324c">
+</head>
+<body class="bank-background">
+	<header class="topbar">
+		<div class="topbar-inner">
+			<div class="brand-wrap">
+				<div class="brand-mark">TB</div>
+				<div>
+					<p class="brand-name">TrailWeb Bank</p>
+					<p class="brand-sub">Secure Digital Banking</p>
+				</div>
+			</div>
+			<p class="security-chip">Account Opening Portal</p>
+		</div>
+	</header>
+
+	<main class="page auth-page">
+		<section class="auth-shell">
+			<div class="auth-intro card-lite">
+				<p class="badge">OPEN ACCOUNT</p>
+				<h1>Join TrailWeb Bank</h1>
+				<p>Create your profile to start using internet banking with secure account access.</p>
+				<div class="intro-metrics">
+					<div>
+						<strong>5 min</strong>
+						<span>Average onboarding</span>
+					</div>
+					<div>
+						<strong>256-bit</strong>
+						<span>Encrypted sessions</span>
+					</div>
+				</div>
+				<ul>
+					<li>Fast and simple onboarding</li>
+					<li>Real-time balance and transfers</li>
+					<li>Trusted security controls</li>
+				</ul>
+			</div>
+
+			<section class="card" id="signupCard">
+				<h2>Create Account</h2>
+				<p class="subtitle">Set up your credentials for online banking.</p>
+
+				{% if message %}
+					<p id="message" class="message {% if message_type == 'success' %}success{% endif %}">{{ message }}</p>
+				{% endif %}
+
+				<form id="signupForm" class="auth-panel" method="post">
+					{% csrf_token %}
+
+					<label for="username">Username</label>
+					<input id="username" name="username" type="text" placeholder="Choose username" required>
+
+					<label for="email">Email</label>
+					<input id="email" name="email" type="email" placeholder="Enter email" required>
+
+					<label for="password">Password</label>
+					<input id="password" name="password" type="password" placeholder="Create password" required>
+
+					<label for="confirm_password">Confirm Password</label>
+					<input id="confirm_password" name="confirm_password" type="password" placeholder="Confirm password" required>
+
+					<button type="submit">Create Account</button>
+				</form>
+				<p class="switch-link">Already registered? <a href="{% url 'home' %}">Log in</a></p>
+			</section>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<p>© 2026 TrailWeb Bank. All rights reserved.</p>
+		<p>Account opening requests are monitored for customer safety.</p>
+	</footer>
+
+	<script src="{% static 'script.js' %}"></script>
+</body>
+</html>

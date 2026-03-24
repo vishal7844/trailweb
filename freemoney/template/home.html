@@ -1,0 +1,175 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>TrailWeb Bank</title>
+	<link rel="stylesheet" href="{% static 'style.css' %}?v=20260324c">
+</head>
+<body class="bank-background">
+	<header class="topbar">
+		<div class="topbar-inner">
+			<div class="brand-wrap">
+				<div class="brand-mark">TB</div>
+				<div>
+					<p class="brand-name">TrailWeb Bank</p>
+					<p class="brand-sub">Secure Digital Banking</p>
+				</div>
+			</div>
+			<p class="security-chip">256-bit SSL Secured</p>
+		</div>
+	</header>
+
+	<main class="page {% if is_authenticated %}dashboard-page{% else %}auth-page{% endif %}">
+		{% if is_authenticated %}
+			<section class="dashboard-card" id="dashboardCard">
+				<div class="dashboard-header">
+					<div>
+						<p class="badge">TRAILWEB BANK</p>
+						<h2>Welcome back, {{ username }}</h2>
+						<p class="subtitle">Here is your secure account overview for today.</p>
+					</div>
+					<form method="post">
+						{% csrf_token %}
+						<input type="hidden" name="action" value="logout">
+						<button id="logoutBtn" type="submit" class="secondary-btn">Log Out</button>
+					</form>
+				</div>
+
+				<div class="summary-grid">
+					<article class="summary-item">
+						<p class="summary-label">Available Balance</p>
+						<p class="summary-value">₹ {{ available_balance }}</p>
+						<p class="summary-meta positive">+2.45% this month</p>
+					</article>
+					<article class="summary-item">
+						<p class="summary-label">Primary Account</p>
+						<p class="summary-value">{{ masked_account }}</p>
+						<p class="summary-meta">IFSC: {{ account.ifsc_code }}</p>
+					</article>
+					<article class="summary-item">
+						<p class="summary-label">Total Deposits</p>
+						<p class="summary-value">₹ {{ total_deposits }}</p>
+						<p class="summary-meta">Across all linked products</p>
+					</article>
+				</div>
+
+				{% if message %}
+					<p id="message" class="message {% if message_type == 'success' %}success{% endif %}">{{ message }}</p>
+				{% endif %}
+
+				<div class="trust-strip">
+					<span>RBI-compliant security controls</span>
+					<span>Real-time fraud monitoring</span>
+					<span>24x7 customer assistance</span>
+				</div>
+
+				<div class="dashboard-grid">
+					<div class="transactions">
+						<h3>Recent Transactions</h3>
+						<ul>
+							{% for transfer in recent_transfers %}
+								<li>
+									<div>
+										<span class="txn-title">Transfer to {{ transfer.recipient_name }}</span>
+										<small class="txn-date">{{ transfer.created_at|date:"d M Y, h:i A" }}</small>
+									</div>
+									<strong class="debit">- ₹ {{ transfer.amount }}</strong>
+								</li>
+							{% empty %}
+								<li>
+									<div>
+										<span class="txn-title">No transfers yet</span>
+										<small class="txn-date">Your latest transfers will appear here</small>
+									</div>
+									<strong>—</strong>
+								</li>
+							{% endfor %}
+						</ul>
+					</div>
+
+					<div class="quick-actions">
+						<h3>Transfer Money</h3>
+						<form class="transfer-panel" method="post">
+							{% csrf_token %}
+							<input type="hidden" name="action" value="transfer">
+
+							<label for="recipient_name">Recipient Name</label>
+							<input id="recipient_name" name="recipient_name" type="text" placeholder="e.g. Priya Sharma" required>
+
+							<label for="recipient_account">Recipient Account Number</label>
+							<input id="recipient_account" name="recipient_account" type="text" placeholder="Enter account number" required>
+
+							<label for="amount">Amount (INR)</label>
+							<input id="amount" name="amount" type="number" min="1" step="0.01" placeholder="0.00" required>
+
+							<label for="note">Remarks (Optional)</label>
+							<input id="note" name="note" type="text" placeholder="Add a note">
+
+							<button type="submit" class="action-btn action-submit">Send Money</button>
+						</form>
+					</div>
+				</div>
+
+				<div class="footer-note">
+					<p>Need help? Contact 24x7 support: 1800-000-1122</p>
+				</div>
+			</section>
+		{% else %}
+			<section class="auth-shell">
+				<div class="auth-intro card-lite">
+					<p class="badge">TRAILWEB BANK</p>
+					<h1>Professional Banking, Built for You</h1>
+					<p>Manage accounts, transfer funds, and track activity from a secure modern dashboard.</p>
+					<div class="intro-metrics">
+						<div>
+							<strong>99.95%</strong>
+							<span>Uptime</span>
+						</div>
+						<div>
+							<strong>10L+</strong>
+							<span>Transactions/month</span>
+						</div>
+					</div>
+					<ul>
+						<li>Instant transaction history</li>
+						<li>End-to-end secure sign-in</li>
+						<li>24x7 digital support</li>
+					</ul>
+				</div>
+
+				<section class="card" id="authCard">
+					<h2>Sign In</h2>
+					<p class="subtitle">Access your TrailWeb Bank account.</p>
+
+					{% if message %}
+						<p id="message" class="message {% if message_type == 'success' %}success{% endif %}">{{ message }}</p>
+					{% endif %}
+
+					<form id="loginForm" class="auth-panel" method="post">
+						{% csrf_token %}
+						<input type="hidden" name="action" value="login">
+
+						<label for="username">Username</label>
+						<input id="username" name="username" type="text" placeholder="Enter username" required>
+
+						<label for="password">Password</label>
+						<input id="password" name="password" type="password" placeholder="Enter password" required>
+
+						<button type="submit">Log In</button>
+					</form>
+					<p class="switch-link">New to TrailWeb Bank? <a href="{% url 'signup' %}">Open an account</a></p>
+				</section>
+			</section>
+		{% endif %}
+	</main>
+
+	<footer class="site-footer">
+		<p>© 2026 TrailWeb Bank. All rights reserved.</p>
+		<p>Secure access protected by multi-layer authentication.</p>
+	</footer>
+
+	<script src="{% static 'script.js' %}"></script>
+</body>
+</html>
